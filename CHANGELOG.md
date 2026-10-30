@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Go toolchain in lockstep at go1.26.10: every go.mod `toolchain`, every
+  golang builder image (digest-pinned) and the CI image agree, so what CI
+  tests is what ships.
+
 ## [v0.4.4] - 2026-07-07
 
 ### Changed
