@@ -111,6 +111,11 @@ Supported child transports:
 HTTP and SSE entries may define `headers`. Header values are expanded from
 the environment, attached to outbound requests, and omitted from normal
 diagnostics.
+A `headersHelper` command, Claude Code's dynamic headers, runs at each
+connect with the child's minimal environment plus `CLAUDE_CODE_MCP_SERVER_NAME`
+and `CLAUDE_CODE_MCP_SERVER_URL`, a 10-second limit, and the server's work
+directory; its JSON object of strings overrides same-named static headers.
+Its output and stderr never appear in errors or logs.
 
 Forwarded capability types:
 

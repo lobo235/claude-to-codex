@@ -139,6 +139,9 @@ func connectChildSession(ctx context.Context, server ScopedServer) (*mcpsdk.Clie
 	if err != nil {
 		return nil, fmt.Errorf("expand config: %w", err)
 	}
+	if cfg.Headers, err = withHelperHeaders(ctx, server, cfg); err != nil {
+		return nil, err
+	}
 	server.Config = cfg
 	if strings.EqualFold(cfg.Type, "sse") {
 		if cfg.URL == "" {

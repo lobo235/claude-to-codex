@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- Support Claude Code's `headersHelper` for HTTP and SSE MCP servers: the
+  command runs in a shell when the bridge connects, with Claude Code's
+  10-second limit and its `CLAUDE_CODE_MCP_SERVER_NAME` /
+  `CLAUDE_CODE_MCP_SERVER_URL` variables, and the JSON object it prints is laid
+  over the static `headers`. A server configured this way used to be reached
+  with no credentials. Errors never quote the helper's output.
+
 ### Changed
 
 - Go toolchain in lockstep at go1.26.10: every go.mod `toolchain`, every

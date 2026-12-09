@@ -294,6 +294,16 @@ Codex-managed `claude-bridge` MCP process for that session. The forwarded
 entries are variable names, not secret values; the values must already be
 present in the environment that launches `cwc`.
 
+HTTP and SSE entries may instead (or also) set Claude Code's `headersHelper`:
+a shell command run when the bridge connects to that server, which prints a
+JSON object of string header values. As in Claude Code, it gets 10 seconds,
+sees `CLAUDE_CODE_MCP_SERVER_NAME` and `CLAUDE_CODE_MCP_SERVER_URL`, runs in the
+server's project directory for project-scoped entries, and its headers replace
+static `headers` of the same name. It runs with the same minimal environment as
+a stdio child (`PATH`, `HOME`, and the like), so give it an absolute path. A
+helper that fails, times out, or prints anything else fails that child server;
+the error never quotes its output.
+
 The `cwc` launcher also syncs Claude user and project artifacts before launching Codex:
 
 - `~/.claude/skills/<name>/SKILL.md` is mirrored into a generated Codex-compatible wrapper at `$CODEX_HOME/skills/<name>/SKILL.md`, or `~/.codex/skills/<name>/SKILL.md` when `CODEX_HOME` is unset.
