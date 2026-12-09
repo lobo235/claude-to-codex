@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Build with Go 1.26.11 (`toolchain go1.26.11`), which fixes GO-2026-6859 in
+  `net/http`. The bridge runs no HTTP server, so the crash was not reachable,
+  but a build that follows `go.mod` exactly (as public CI does) now gets the
+  patched standard library and a clean `govulncheck`.
+
 ## [v0.5.0] - 2026-12-09
 
 ### Added

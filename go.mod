@@ -2,7 +2,7 @@ module github.com/lobo235/claude-to-codex
 
 go 1.26.4
 
-toolchain go1.26.10
+toolchain go1.26.11
 
 require github.com/modelcontextprotocol/go-sdk v1.6.0
 
