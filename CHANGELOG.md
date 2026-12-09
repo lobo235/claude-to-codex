@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-09
+
 ### Added
 
 - Support Claude Code's `headersHelper` for HTTP and SSE MCP servers: the
