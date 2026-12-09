@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [v0.5.1] - 2026-12-09
+
 ### Fixed
 
 - Build with Go 1.26.11 (`toolchain go1.26.11`), which fixes GO-2026-6859 in
